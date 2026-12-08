@@ -29,4 +29,10 @@ if (written !== ENTRY) {
   throw new Error("Verification failed: /output/entry.txt does not match ENTRY");
 }
 
-console.log(`Wrote ${ENTRY.length} characters to /output/entry.txt`);
+// Byte count differs from char count when the entry has multi-byte UTF-8
+// characters (here "±" is 2 bytes), so report both: the bounty gate counts
+// characters, but the file on disk is measured in bytes.
+const byteCount = Buffer.byteLength(ENTRY, "utf8");
+console.log(
+  `Wrote ${ENTRY.length} characters (${byteCount} bytes UTF-8) to /output/entry.txt`,
+);
